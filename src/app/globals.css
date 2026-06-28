@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  /* Deep indigo-night palette, gold for emphasis, muted violet for
+     secondary structure, crimson/sage for priority signal. */
+  --ink: #110f1c;
+  --surface: #1b182a;
+  --surface-raised: #221e35;
+  --hairline: #352f4c;
+  --gold: #c9a455;
+  --gold-soft: #e7d3a1;
+  --violet: #8a78ac;
+  --text: #ece7f5;
+  --text-muted: #a59cc0;
+  --crimson: #b5453d;
+  --sage: #6f9476;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-utility: var(--font-jbmono);
+}
+
+@theme inline {
+  --color-background: var(--ink);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-utility);
+}
+
+body {
+  background: var(--ink);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(138, 120, 172, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(201, 164, 85, 0.10), transparent 45%);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.flip-card-inner {
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner {
+    transition: none;
+  }
+}
